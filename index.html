@@ -25,11 +25,11 @@
     background:
       radial-gradient(130% 100% at 50% 42%, #65132a 0%, #4c0d1c 30%, #330815 58%, #200409 82%, #120204 100%);
   }
-  #stage::after{
+  #stage::after{ /* 暗角 */
     content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 78%, rgba(0,0,0,.75) 100%);
   }
-  #grain{
+  #grain{ /* 胶片颗粒 + 纸纹 */
     position:absolute;inset:-10%;pointer-events:none;opacity:.20;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.55'/></svg>");
     background-size:200px 200px;
@@ -71,6 +71,8 @@
     position:absolute;left:50%;top:clamp(46px,7vh,78px);transform:translateX(-50%);
     z-index:35;text-align:center;color:#e9cf9b;pointer-events:none;
     opacity:0;transition:opacity .8s;
+    padding:10px 26px 12px;border-radius:16px;
+    background:radial-gradient(120% 130% at 50% 45%, rgba(40,5,12,.55) 0%, rgba(40,5,12,.28) 55%, rgba(40,5,12,0) 100%);
   }
   #countdown.on{opacity:1}
   #countdown .lab{font-size:clamp(10px,1.3vw,13px);letter-spacing:.35em;opacity:.6}
@@ -160,8 +162,8 @@
 
   /* 尾声提示 */
   #endHint{
-    position:absolute;left:50%;bottom:calc(50px + env(safe-area-inset-bottom));transform:translateX(-50%);
-    color:rgba(240,214,160,.6);font-size:12px;letter-spacing:.22em;opacity:0;transition:opacity 1s;z-index:36;
+    position:absolute;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    color:rgba(240,214,160,.6);font-size:11px;letter-spacing:.16em;white-space:nowrap;opacity:0;transition:opacity 1s;z-index:36;
   }
   #endHint.on{opacity:1}
 
@@ -175,7 +177,6 @@
 </style>
 </head>
 <body>
-
 <div id="stage">
   <div id="grain"></div>
   <canvas id="stars"></canvas>
@@ -230,13 +231,19 @@
       </div>
     </div>
 
+    <div class="row"><span class="lbl">第一幕刻度基准</span>
+      <div class="seg" id="segDial">
+        <button data-v="year" class="on">2026 全年</button><button data-v="open">打开时刻</button>
+      </div>
+    </div>
+
     <div class="grp">
       <div class="t">文字内容</div>
       <div class="field"><div class="cap">第一幕 · 刻度盘下方</div><input type="text" id="txtS1"></div>
       <div class="field"><div class="cap">第二幕 · 中央大字</div><input type="text" id="txtS2"></div>
       <div class="field"><div class="cap">第四幕 · 定格主句</div><input type="text" id="txtS4a"></div>
       <div class="field"><div class="cap">第四幕 · 副句</div><input type="text" id="txtS4b"></div>
-      <div class="field"><div class="cap">祝福词（一行一个，可加 | 分组）</div><textarea id="txtWords"></textarea></div>
+      <div class="field"><div class="cap">祝福词（一行一个，可加 # 分组）</div><textarea id="txtWords"></textarea></div>
     </div>
 
     <div class="grp">
@@ -267,9 +274,7 @@
   <audio id="bgm" loop preload="auto" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MRtjbGnT7oH9jwxcYgiccRCXnhB"></audio>
 </div>
 
-<script src="js/app-core.js"></script>
-<script src="js/app-scene12.js"></script>
-<script src="js/app-scene34.js"></script>
-<script src="js/app-main.js"></script>
+<script src="js/app-a.js"></script>
+<script src="js/app-b.js"></script>
 </body>
 </html>
